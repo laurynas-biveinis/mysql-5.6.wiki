@@ -1,1 +1,1 @@
-Welcome to the mysql-5.6 wiki!
+[[MySQL Development Notes]]
