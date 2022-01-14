@@ -7,6 +7,6 @@ CMake options: `-DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DWI
 Patches needed:
 - https://github.com/mysql/mysql-server/commit/94f20d5cbbe1831cb77daa4ff648bbd8f201b6b6
 - https://github.com/MariaDB/server/commit/b64910ce27a4df33e3ad2e3f40764e8b3271a9aa for https://jira.mariadb.org/browse/MDEV-12452
-- and many others not fixed by downstreams (MariaDB mostly, Percona does not try to build on macOS)
+- ...
 
 The patches fix https://jira.percona.com/browse/PS-2285
