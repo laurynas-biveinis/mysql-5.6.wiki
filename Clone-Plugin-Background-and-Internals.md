@@ -6,3 +6,4 @@ Worklogs:
 - [WL#9211: InnoDB: Clone Replication Coordinates](https://dev.mysql.com/worklog/task/?id=9211)
 - [WL#11636: InnoDB: Clone Remote provisioning](https://dev.mysql.com/worklog/task/?id=11636)
 
+Terms used throughout the worklogs, code, and this Wiki:
