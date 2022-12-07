@@ -24,3 +24,7 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 Sometimes a single flag and sometimes a bitset of:
 - `HA_CLONE_BLOCKING`, `HA_CLONE_REDO`, `HA_CLONE_PAGE`, `HA_CLONE_HYBRID`. Supposed to indicate, in an InnoDB-centric way, how much the clone operation can block in a storage engine. Only one of these is supposed to be set. In practice as of 8.0.28 `HA_CLONE_REDO`, `HA_CLONE_PAGE` are unused, and the clone type is always set to `HA_CLONE_HYBRID` on the donor and `HA_CLONE_BLOCKING` on the client.
 - `HA_CLONE_MULTI_TASK`: Supposed to indicate that the storage engine can clone using multiple concurrent threads. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
+- `HA_CLONE_RESTART`: Supposed to indicate that the storage engine supports remote clone resume after a network error. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
+
+## `enum Ha_clone_mode`
+
