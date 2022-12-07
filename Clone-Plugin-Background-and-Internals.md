@@ -13,6 +13,10 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 - **Remote** clone: the donor and the client are on different network-connected machines
 - **In-place** clone: the client clone instance is discarding its current data to be replaced by the cloned data
 
-Internal terms:
+# Clone API
+
+## Concepts
 - **Locator**: a non-persistent ID of the data snapshot being cloned or applied, which is specific to each storage engine. It may optionally contain the completed application state, which is used for remote clone resumes after intermittent network errors.
 - **Task**: the work of sending clone data (on the donor) or applying it (on the client) that is performed by a single thread. A clone operation may have multiple parallel threads.
+
+**Clone type**:
