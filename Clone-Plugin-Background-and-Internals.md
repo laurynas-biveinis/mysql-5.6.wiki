@@ -21,3 +21,6 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 - **Task ID**: an ID associated with a task. The main clone thread has a constant ID zero, and the additional spawned worker threads have unique non-zero IDs. The main thread 0 ID may become non-unique in the case of clone resuming after a network error, where both the old still-connected main thread and the newly-connecting main thread have the same ID.
 
 ## `enum Ha_clone_type`
+Sometimes a single flag and sometimes a bitset of:
+- `HA_CLONE_BLOCKING`, `HA_CLONE_REDO`, `HA_CLONE_PAGE`, `HA_CLONE_HYBRID`. Supposed to indicate, in an InnoDB-centric way, how much the clone operation can block in a storage engine. Only one of these is supposed to be set. In practice as of 8.0.28 `HA_CLONE_REDO`, `HA_CLONE_PAGE` are unused, and the clone type is always set to `HA_CLONE_HYBRID` on the donor and `HA_CLONE_BLOCKING` on the client.
+- `HA_CLONE_MULTI_TASK`: Supposed to indicate that the storage engine can clone using multiple concurrent threads. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
