@@ -18,5 +18,6 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 ## Concepts
 - **Locator**: a non-persistent ID of the data snapshot being cloned or applied, which is specific to each storage engine. It may optionally contain the completed application state, which is used for remote clone resumes after intermittent network errors.
 - **Task**: the work of sending clone data (on the donor) or applying it (on the client) that is performed by a single thread. A clone operation may have multiple parallel threads.
+- **Task ID**: an ID associated with a task. The main clone thread has a constant ID zero, and the additional spawned worker threads have unique non-zero IDs. The main thread 0 ID may become non-unique in the case of clone resuming after a network error, where both the old still-connected main thread and the newly-connecting main thread have the same ID.
 
-**Clone type**:
+## `enum Ha_clone_type`
