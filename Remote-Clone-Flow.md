@@ -22,4 +22,9 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
     1. `COM_RES_DATA_DESC` for metadata
     2. `COM_RES_DATA` for the data itself
 3. The client plugin passes the two response payload to `clone_apply`, which is then handled the same as for the local clone, with the additional requirement that any application of the memory data is acknowledge by sending `COM_ACK` to the donor.
-4. After donor completes sending all the data, it sends the 
+
+# Finishing the Clone
+
+![remote_clone_end-3](https://user-images.githubusercontent.com/58894/207057353-b94c41d7-0d8d-421a-8506-cb86ffc9c6fd.png)
+
+1. After donor completes sending all the data, it sends the 
