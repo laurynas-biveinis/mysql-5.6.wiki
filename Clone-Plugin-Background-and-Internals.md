@@ -32,3 +32,7 @@ For both donor and client, indicates the type of the operation being started. On
 - `HA_CLONE_MODE_RESTART`. Restart an existing clone session after a recoverable error (i.e. an intermittent network failure)
 - `HA_CLONE_MODE_ADD_TASK`. A new thread has been started for the ongoing clone session and is joining it.
 - `HA_CLONE_MODE_VERSION`. Used only on the client, instructs the client to prepare a version locator that is used for clone version negotiation with the donor.
+
+## `Clone_interface_t`
+A storage engine wishing to support clone must implement the handlerton API defined in `Clone_interface_t` struct.
+- `using Clone_capability_t = void (*)(Ha_clone_flagset &flags)`
