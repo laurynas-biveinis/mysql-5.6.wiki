@@ -22,17 +22,27 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 
 ## `enum Ha_clone_type`
 Sometimes a single flag and sometimes a bitset of:
-- `HA_CLONE_BLOCKING`, `HA_CLONE_REDO`, `HA_CLONE_PAGE`, `HA_CLONE_HYBRID`. Supposed to indicate, in an InnoDB-centric way, how much the clone operation can block in a storage engine. Only one of these is supposed to be set. In practice as of 8.0.28 `HA_CLONE_REDO`, `HA_CLONE_PAGE` are unused, and the clone type is always set to `HA_CLONE_HYBRID` on the donor and `HA_CLONE_BLOCKING` on the client.
+- `HA_CLONE_BLOCKING`, `HA_CLONE_REDO`, `HA_CLONE_PAGE`, `HA_CLONE_HYBRID`: Supposed to indicate, in an InnoDB-centric way, how much the clone operation can block in a storage engine. Only one of these is supposed to be set. In practice as of 8.0.28 `HA_CLONE_REDO`, `HA_CLONE_PAGE` are unused, and the clone type is always set to `HA_CLONE_HYBRID` on the donor and `HA_CLONE_BLOCKING` on the client.
 - `HA_CLONE_MULTI_TASK`: Supposed to indicate that the storage engine can clone using multiple concurrent threads. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
 - `HA_CLONE_RESTART`: Supposed to indicate that the storage engine supports remote clone resume after a network error. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
 
 ## `enum Ha_clone_mode`
 For both donor and client, indicates the type of the operation being started. One of:
-- `HA_CLONE_MODE_START`. Start a new clone session.
-- `HA_CLONE_MODE_RESTART`. Restart an existing clone session after a recoverable error (i.e. an intermittent network failure)
-- `HA_CLONE_MODE_ADD_TASK`. A new thread has been started for the ongoing clone session and is joining it.
-- `HA_CLONE_MODE_VERSION`. Used only on the client, instructs the client to prepare a version locator that is used for clone version negotiation with the donor.
+- `HA_CLONE_MODE_START`: Start a new clone session.
+- `HA_CLONE_MODE_RESTART`: Restart an existing clone session after a recoverable error (i.e. an intermittent network failure)
+- `HA_CLONE_MODE_ADD_TASK`: A new thread has been started for the ongoing clone session and is joining it.
+- `HA_CLONE_MODE_VERSION`: Used only on the client, instructs the client to prepare a version locator that is used for clone version negotiation with the donor.
 
 ## `Clone_interface_t`
 A storage engine wishing to support clone must implement the handlerton API defined in `Clone_interface_t` struct.
-- `using Clone_capability_t = void (*)(Ha_clone_flagset &flags)`
+
+### Donor & Client
+- `using Clone_capability_t = void (*)(Ha_clone_flagset &flags)`: return the bitset of clone capabilities this storage engine supports. As of 8.0.28, all SEs must support everything. Failing to provide a capability will assert in a debug build and will be ignored otherwise.
+
+### Donor
+- `using Clone_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_type type, Ha_clone_mode mode)`: start clone session on the donor side.
+- `using Clone_copy_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, Ha_clone_cbk *cbk)`: on the donor side, send the clone data through the provided callbacks.
+- `using Clone_ack_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: on the donor side, receive client acknowledgment that it has moved to the next clone state, if applicable. Also, receive and handle any client errors.
+- `using Clone_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: on the donor side, finish the clone session.
+
+### Client
