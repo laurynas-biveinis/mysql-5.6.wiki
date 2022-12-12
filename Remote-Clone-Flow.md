@@ -5,3 +5,7 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 # Starting the Clone
 
 ![remote_clone_init-3](https://user-images.githubusercontent.com/58894/207042574-a47b1853-9e7c-40d8-874b-4c6934003e7f.png)
+
+# Data Copy
+
+![remote_clone_copy-6](https://user-images.githubusercontent.com/58894/207043298-e5b24e35-d492-4792-8a14-18c5b4daaf58.png)
