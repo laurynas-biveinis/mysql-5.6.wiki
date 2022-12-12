@@ -27,4 +27,7 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 
 ![remote_clone_end-3](https://user-images.githubusercontent.com/58894/207057353-b94c41d7-0d8d-421a-8506-cb86ffc9c6fd.png)
 
-1. After donor completes sending all the data, it sends the 
+1. After donor completes sending all the data, the sends a `COM_RES_COMPLETE` packet.
+2. The client plugin calls `clone_apply_end`.
+3. The client plugin sends `COM_EXIT` to the donor.
+4. The donor calls `clone_end`.
