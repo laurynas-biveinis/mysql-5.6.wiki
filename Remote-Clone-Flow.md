@@ -1,6 +1,6 @@
 In remote clone, client and donor are separate instances communicating through network.
 
-The clone plugin defines and uses a RPC protocol with several `COM_` commands.
+The clone plugin defines and uses a RPC protocol with several `COM_` commands. The storage engine interface does not deal with them directly.
 
 # Starting the Clone
 
