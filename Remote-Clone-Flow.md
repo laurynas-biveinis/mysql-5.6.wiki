@@ -6,8 +6,13 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 
 ![remote_clone_init-3](https://user-images.githubusercontent.com/58894/207042574-a47b1853-9e7c-40d8-874b-4c6934003e7f.png)
 
-1. The client establishes a regular MySQL protocol connection to the donor, then sends `COM_CLONE` MySQL protocol command to switch to the clone protocol.
-2. The client calls `clone_apply_begin(HA_CLONE_MODE_VERSION)`. The storage engine creates a locator that does not point to any snapshot but contains version negotiation information instead.
+1. The client plugin establishes a regular MySQL protocol connection to the donor, then sends `COM_CLONE` MySQL protocol command to switch to the clone protocol.
+2. The client plugin calls `clone_apply_begin(HA_CLONE_MODE_VERSION)`. The storage engine creates a locator that does not point to any snapshot but contains version negotiation information instead.
+3. The client plugin sends `COM_INIT` to the donor with the locator payload.
+4. The donor plugin calls `clone_begin(HA_CLONE_MODE_START)`. It checks the version information in the passed version locator. Then it creates a snapshot and prepares an actual clone locator. All subsequent flow uses this locator.
+5. The donor plugin sends `COM_RES_LOCS` with the locators as the response to the previous `COM_INIT`.
+6. The client plugin calls `clone_apply_begin(HA_CLONE_MODE_START)`.
+7. 
 
 # Data Copy
 
