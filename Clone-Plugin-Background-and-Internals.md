@@ -34,15 +34,18 @@ For both donor and client, indicates the type of the operation being started. On
 - `HA_CLONE_MODE_VERSION`: Used only on the client, instructs the client to prepare a version locator that is used for clone version negotiation with the donor.
 
 ## `Clone_interface_t`
-A storage engine wishing to support clone must implement the handlerton API defined in `Clone_interface_t` struct.
+A storage engine wishing to support clone must implement the handlerton API defined in `Clone_interface_t` struct. Here we discuss Oracle MySQL API, without the MyRocks clone extensions. TODO: link to them
 
 ### Donor & Client
 - `using Clone_capability_t = void (*)(Ha_clone_flagset &flags)`: return the bitset of clone capabilities this storage engine supports. As of 8.0.28, all SEs must support everything. Failing to provide a capability will assert in a debug build and will be ignored otherwise.
 
 ### Donor
-- `using Clone_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_type type, Ha_clone_mode mode)`: start clone session on the donor side.
-- `using Clone_copy_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, Ha_clone_cbk *cbk)`: on the donor side, send the clone data through the provided callbacks.
-- `using Clone_ack_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: on the donor side, receive client acknowledgment that it has moved to the next clone state, if applicable. Also, receive and handle any client errors.
-- `using Clone_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: on the donor side, finish the clone session.
+- `using Clone_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_type type, Ha_clone_mode mode)`: start, or resume, or attach to, the clone session.
+- `using Clone_copy_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, Ha_clone_cbk *cbk)`: send the clone data through the provided callbacks.
+- `using Clone_ack_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: receive and handle client acknowledgments that it has moved to the next clone state, if applicable. Also, receive and handle any client errors.
+- `using Clone_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: finish the clone session. If the session had multiple threads attached, it is called for each one.
 
 ### Client
+- `using Clone_apply_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_mode mode, const char *data_dir)`: start the clone session, or attach to a clone session, or get the version negotiation locator.
+- `using Clone_apply_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: apply the next received chunk of data from the donor.
+- `using Clone_apply_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: finish the clone session. If the session had multiple threads attached, it is called for each one.
