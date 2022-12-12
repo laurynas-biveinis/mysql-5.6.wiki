@@ -13,3 +13,5 @@ Client, donor, and plugin are all a single thread calling different functions. `
 To achieve clone throughput target, the plugin may decide to spawn (and destruct) new threads between `begin` and `end` calls. They will execute the same step sequence with `HA_CLONE_MODE_ADD_TASK` instead of `HA_CLONE_MODE_START` for the `begin`-calling step. The task IDs tell the threads apart.
 
 ![local_clone_multiple_threads-5](https://user-images.githubusercontent.com/58894/207041059-838be0f1-bae2-453b-91d5-9f00237a670d.svg)
+
+Here, each thread also goes through all three columns (plugin, donor, & client), but more than one thread goes through them.
