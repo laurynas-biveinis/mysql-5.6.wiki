@@ -36,7 +36,7 @@ For both donor and client, indicates the type of the operation being started. On
 ## `Clone_interface_t`
 A storage engine wishing to support clone must implement the handlerton API defined in `Clone_interface_t` struct.
 
-### Donor
+### Donor &
 - `using Clone_capability_t = void (*)(Ha_clone_flagset &flags)`: return the bitset of clone capabilities this storage engine supports. As of 8.0.28, all SEs must support everything. Failing to provide a capability will assert in a debug build and will be ignored otherwise.
 
 ### Donor
