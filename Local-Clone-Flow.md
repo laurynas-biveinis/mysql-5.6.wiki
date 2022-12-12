@@ -7,3 +7,9 @@ Single-threaded local clone is the simplest case. The picture is simplified by n
 ![local_clone_cf-3](https://user-images.githubusercontent.com/58894/207019763-514cc9cb-55c5-47da-8a78-0ef0c1bdc01b.svg)
 
 Client, donor, and plugin are all a single thread calling different functions. `begin` and `apply_begin` are invoked with `HA_CLONE_MODE_START`. `begin` creates the clone snapshot (or per-engine snapshots, if multiple engines participate), and sets `task_id` to `0`, which is then used throughout the session.
+
+# Local clone with multiple threads
+
+To achieve clone throughput target, the plugin may decide to spawn (and destruct) new threads between `begin` and `end` calls. They will execute the same step sequence with `HA_CLONE_MODE_ADD_TASK` instead of `HA_CLONE_MODE_START` for the `begin`-calling step. The task IDs tell the threads apart.
+
+![local_clone_multiple_threads-5](https://user-images.githubusercontent.com/58894/207041059-838be0f1-bae2-453b-91d5-9f00237a670d.svg)
