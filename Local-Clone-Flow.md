@@ -11,7 +11,13 @@ Client, donor, and plugin are all a single thread calling different functions. E
 2. Call `clone_apply_begin(HA_CLONE_MODE_START)`. The storage engine creates the clone target directories.
 3. Call `clone_copy` with `file_cbk` callback.
     1. In a loop, storage engine figures out what next data chunk to send until there are no more left. In the case of file data (as opposed to in-memory buffer data) that is `(file, offset, count)`. The `offset` is maintained implicitly by the file descriptor position.
-    2. 
+    2. The storage engine calls `file_cbk` with `fd` & `count`.
+    3. `file_cbk` inside the clone plugin calls `clone_apply` with `apply_file_cbk`.
+      1. The storage engine figures out where to put the received file data and prepares a `Ha_clone_file` instance (a wrapper around a fd opened for write)
+      2. The storage engine calls `apply_file_cbk` with the `Ha_clone_file` instance.
+        1. `apply_file_cbk` arranges for data to be copied from donor fd to client fd, perhaps also by using zero-copy optimisations.
+4. Call `clone_end`
+5. Call `clone_apply_end`
 
 # Local clone with multiple threads
 
