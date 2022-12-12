@@ -2,7 +2,7 @@ In local clone, client and donor are the same instance on a single machine. It c
 
 # Single-threaded local clone
 
-The simplest case:
+Single-threaded local clone is the simplest case:
 
 ![local_clone_cf-3](https://user-images.githubusercontent.com/58894/207019763-514cc9cb-55c5-47da-8a78-0ef0c1bdc01b.svg)
 
