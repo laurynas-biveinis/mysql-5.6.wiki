@@ -31,3 +31,8 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 2. The client plugin calls `clone_apply_end`.
 3. The client plugin sends `COM_EXIT` to the donor.
 4. The donor calls `clone_end`.
+
+# Multiple Threads
+
+![remote_clone_multiple_threads-2](https://user-images.githubusercontent.com/58894/207058716-356e4631-a2e3-4e13-a1a2-5b2ec2505ff3.png)
+
