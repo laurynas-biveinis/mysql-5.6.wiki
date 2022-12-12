@@ -1,6 +1,6 @@
 In local clone, client and donor are the same instance on a single machine. It clones the current instance data to a specified file system path.
 
-# Single-threaded local clone
+# Single-Threaded Local Clone
 
 Single-threaded local clone is the simplest case. The picture is simplified by not considering InnoDB clone stages.
 
@@ -19,7 +19,7 @@ Client, donor, and plugin are all a single thread calling different functions. E
 4. Call `clone_end`
 5. Call `clone_apply_end`
 
-# Local clone with multiple threads
+# Local Clone with Multiple Threads
 
 To achieve clone throughput target, the plugin may decide to spawn (and destruct) new threads between `begin` and `end` calls. They will execute the same step sequence with `HA_CLONE_MODE_ADD_TASK` instead of `HA_CLONE_MODE_START` for the `begin`-calling step. The task IDs tell the threads apart.
 
