@@ -6,7 +6,12 @@ Single-threaded local clone is the simplest case. The picture is simplified by n
 
 ![local_clone_cf-3](https://user-images.githubusercontent.com/58894/207041682-4d9f58bf-3b3f-469c-9f3f-8b0bb9ca502e.png)
 
-Client, donor, and plugin are all a single thread calling different functions. `begin` and `apply_begin` are invoked with `HA_CLONE_MODE_START`. `begin` creates the clone snapshot (or per-engine snapshots, if multiple engines participate), and sets `task_id` to `0`, which is then used throughout the session.
+Client, donor, and plugin are all a single thread calling different functions. Each step is iterated over all the storage engines.
+1. Call `clone_begin(HA_CLONE_MODE_START)`. The storage engine creates the clone data snapshot and assigns a locator to it which is then passed to all the further calls. The `task_id` is set to `0`, which is also passed to all the further calls.
+2. Call `clone_apply_begin(HA_CLONE_MODE_START)`. The storage engine creates the clone target directories.
+3. Call `clone_copy` with `file_cbk` callback.
+  1. In a loop, storage engine figures out what next data chunk to send until there are no more left. In the case of file data (as opposed to in-memory buffer data) that is `(file, offset, count)`. The `offset` is maintained implicitly by the file descriptor position.
+  2. 
 
 # Local clone with multiple threads
 
