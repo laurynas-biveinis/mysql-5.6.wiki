@@ -27,4 +27,8 @@ Sometimes a single flag and sometimes a bitset of:
 - `HA_CLONE_RESTART`: Supposed to indicate that the storage engine supports remote clone resume after a network error. In practice as of 8.0.28 the code assumes it is always set and ignores it otherwise.
 
 ## `enum Ha_clone_mode`
-
+For both donor and client, indicates the type of the operation being started. One of:
+- `HA_CLONE_MODE_START`. Start a new clone session.
+- `HA_CLONE_MODE_RESTART`. Restart an existing clone session after a recoverable error (i.e. an intermittent network failure)
+- `HA_CLONE_MODE_ADD_TASK`. A new thread has been started for the ongoing clone session and is joining it.
+- `HA_CLONE_MODE_VERSION`. Used only on the client, instructs the client to prepare a version locator that is used for clone version negotiation with the donor.
