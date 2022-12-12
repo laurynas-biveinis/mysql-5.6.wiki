@@ -12,8 +12,14 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 4. The donor plugin calls `clone_begin(HA_CLONE_MODE_START)`. It checks the version information in the passed version locator. Then it creates a snapshot and prepares an actual clone locator. All subsequent flow uses this locator.
 5. The donor plugin sends `COM_RES_LOCS` with the locators as the response to the previous `COM_INIT`.
 6. The client plugin calls `clone_apply_begin(HA_CLONE_MODE_START)`.
-7. 
 
 # Data Copy
 
 ![remote_clone_copy-6](https://user-images.githubusercontent.com/58894/207043298-e5b24e35-d492-4792-8a14-18c5b4daaf58.png)
+
+1. The client plugin sends `COM_EXECUTE` to the donor which asks to stream the data.
+2. The donor plugin calls `clone_copy` (same as the local clone), whose output is then serialized into two responses:
+    1. `COM_RES_DATA_DESC` for metadata
+    2. `COM_RES_DATA` for the data itself
+3. The client plugin passes the two response payload to `clone_apply`, which is then handled the same as for the local clone, with the additional requirement that any application of the memory data is acknowledge by sending `COM_ACK` to the donor.
+4. After donor completes sending all the data, it sends the 
