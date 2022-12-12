@@ -10,8 +10,8 @@ Client, donor, and plugin are all a single thread calling different functions. E
 1. Call `clone_begin(HA_CLONE_MODE_START)`. The storage engine creates the clone data snapshot and assigns a locator to it which is then passed to all the further calls. The `task_id` is set to `0`, which is also passed to all the further calls.
 2. Call `clone_apply_begin(HA_CLONE_MODE_START)`. The storage engine creates the clone target directories.
 3. Call `clone_copy` with `file_cbk` callback.
-  1. In a loop, storage engine figures out what next data chunk to send until there are no more left. In the case of file data (as opposed to in-memory buffer data) that is `(file, offset, count)`. The `offset` is maintained implicitly by the file descriptor position.
-  2. 
+    1. In a loop, storage engine figures out what next data chunk to send until there are no more left. In the case of file data (as opposed to in-memory buffer data) that is `(file, offset, count)`. The `offset` is maintained implicitly by the file descriptor position.
+    2. 
 
 # Local clone with multiple threads
 
