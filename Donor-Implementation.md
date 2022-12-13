@@ -1,1 +1,5 @@
 ![donor_data_structures-2](https://user-images.githubusercontent.com/58894/207316136-eb904b4e-eb22-4957-a9ee-4a86269d81d8.png)
+
+Multiple parallel clones (donor instances) are supported, each has its own private RocksDB checkpoint (but the checkpoint SSTs may be shared through the hard links). The parallel clones have different locator IDs, and there is a map from locator ID to the donor instance. 
+
+The checkpoints are created under `rocksdb_datadir` and not under i.e. `mysql_tmpdir` so that they are close to the RocksDB data, because checkpointing depends on hardlinking.
