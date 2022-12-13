@@ -43,3 +43,7 @@ New threads are spawned by the plugin client-side. Each thread sends a `COM_ATTA
 ![remote_clone_reinit-2](https://user-images.githubusercontent.com/58894/207276405-6dbbf83b-6643-43b2-989c-dd4445bf3235.png)
 
 To initiate a restart, the client prepares a restart locator that has both the snapshot ID and the application state which describes what exactly has been applied in this clone session so far, and sends it to the donor with a `COM_REINIT` command. To send the command, a new MySQL protocol session is created and `COM_CLONE` is issued to switch the session to the clone mode.
+
+# In-place Provisioning
+
+The client drops any data in the case of an existing instance, and copies all the InnoDB non-system-schema data right into its final location. The system schema data is copied to files with a `.clone` suffix (i.e. `mysql.ibd.clone`), which are renamed into place upon server restart. The restart is performed by the clone itself.
