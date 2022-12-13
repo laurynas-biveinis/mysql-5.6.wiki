@@ -4,9 +4,9 @@ Multiple parallel clones (donor instances) are supported, with each having its o
 
 Each clone file goes through three states: not started, in progress, completed. The implementation has three separate maps from file ID for each state, and the state transition is performed by moving the metadata object between them. In regular operation the files proceed through the states forward, but a resumed clone will reset them according to the restart locator, which may result in some files being moved e.g. all the way from completed to not started.
 
-Each donor instance goes through a sequence of states:
+Each donor instance goes through a sequence of states. They are not "states" in the clone plugin sense: client does not advance through them and does not need to acknowledge their changes to the donor.
 - **Initial**: the clone has been started but the RocksDB checkpoint has not been created yet. Note that `clone_begin` does not create the checkpoint, that is done later at the precopy stage.
-- **Rolling Checkpoint**: the clone pre-copy is in progress: the checkpoint has been created and is being rolled as necessary.
+- **Rolling Checkpoint**: the clone pre-copy is in progress: the checkpoint has been created and is being rolled as necessary. The checkpoint is rolled by deleting it and re-creating it again. Releasing old checkpoint files that have been compacted since allows their deletion, reclaiming the disk space, and reduces eventual volume of WALs needing copying, decreasing the cloned instance startup time. The copied rolling checkpoint data is not necessarily consistent. That is ensured by the next states.
 - **Final Checkpoint**: RocksDB file deletions have been disabled and the final RocksDB checkpoint has been created, which will not be rolled again.
 - **Final Checkpoint with Logs**: same as the previous state with the live WAL information from the engine-synchronizing `performance_schema.log_status` query added to the clone files.
 
