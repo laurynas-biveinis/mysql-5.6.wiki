@@ -49,3 +49,11 @@ A storage engine wishing to support clone must implement the handlerton API defi
 - `using Clone_apply_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_mode mode, const char *data_dir)`: start the clone session, or attach to a clone session, or get the version negotiation locator.
 - `using Clone_apply_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: apply the next received chunk of data from the donor.
 - `using Clone_apply_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: finish the clone session. If the session had multiple threads attached, it is called for each one.
+
+# Clone of Replication Coordinates
+
+Cloning handles replication coordinates as follows:
+- **Positional**: each transaction commit updates the transaction system header in InnoDB; the clone enables ordered commit (if not already enabled) and waits for any unordered transactions to commit. At the end of InnoDB redo log copy XA operations are blocked, resulting in the binary log position being consistent with the redo log.
+- **GTID**: not discussed in depth at the moment. It is copied consistently with the last committed transaction without any locking.
+
+After the clone finishes, both positional and GTID replication coordinates are available in the `performance_schema.clone_status` table. The clone plugin on the clone side uses this table to set up replication, including setting `gtid_executed`. Note that the `clone_status` table does not have information about storage engine log positions.
