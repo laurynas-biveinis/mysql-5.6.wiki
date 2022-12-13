@@ -10,6 +10,6 @@ Each donor instance goes through a sequence of states. They are not "states" in 
 - **Final Checkpoint**: RocksDB file deletions have been disabled and the final RocksDB checkpoint has been created, which will not be rolled again.
 - **Final Checkpoint with Logs**: same as the previous state with the live WAL information from the engine-synchronizing `performance_schema.log_status` query added to the clone files.
 
-The allocated task ID set is maintained for serializing main thread clone end after all the worker threads complete their end calls. It also has a secondary purpose of verifying passed task IDs to the API entry points.
+Same as in the [[Client Implementation]], the allocated task ID set is maintained for serializing main thread clone finish after all the worker threads completing. It also has a secondary purpose of verifying passed task IDs to the API entry points.
 
 The checkpoints are created under `rocksdb_datadir` and not under i.e. `mysql_tmpdir` so that they are close to the RocksDB data, because checkpointing depends on hardlinking.
