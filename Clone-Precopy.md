@@ -1,1 +1,2 @@
 MyRocks rolling checkpoint support does not fit well the existing clone handlerton API. The rolling checkpoint should not happen too early in the clone process, so that the final checkpoint lifetime is minimized, and also it is not possible for it to happen too late: once the file deletions are disabled and the participating storage engines are synchronized, the checkpoint is already final and can no longer be rolled. The latter happens in the middle of [InnoDB clone_copy](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone).
+
