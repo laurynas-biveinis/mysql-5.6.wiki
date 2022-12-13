@@ -10,6 +10,8 @@
 
 [[Cross-Engine Synchronization for Clone]]
 
+[[Clone Precopy]]
+
 [[API for Increasing Clone Data Size Estimates]]
 
 # MyRocks Clone
