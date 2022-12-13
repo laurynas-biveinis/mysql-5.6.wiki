@@ -57,3 +57,16 @@ Cloning handles replication coordinates as follows:
 - **GTID**: not discussed in depth at the moment. It is copied consistently with the last committed transaction without any locking.
 
 After the clone finishes, both positional and GTID replication coordinates are available in the `performance_schema.clone_status` table. The clone plugin on the clone side uses this table to set up replication, including setting `gtid_executed`. Note that the `clone_status` table does not have information about storage engine log positions.
+
+# InnoDB Clone Internals
+
+InnoDB clone concepts:
+- **InnoDB Snapshot**. At any time multiple snapshots can be active.
+- **InnoDB Clone**. At any time multiple clones can be active and attached to a single snapshot, but this is not a currently used feature.
+
+The clone operation in InnoDB proceeds in stages:
+- **file copy**: the tablespace files are copied. While it is in progress, a separate thread tracks all the changed page IDs.
+- **page copy**: the changed pages from the previous stage are copied. While it is in progress, the redo log from the last checkpoint LSN is being archived. The last archived LSN is the LSN of the cloned instance. A check at MTR commit guards overwriting unarchived logs (`log0write.c::log_writer_wait_on_archiver`).
+- **redo log copy**: the archived redo log is copied.
+
+Concurrent DDL during clone support seems to consist mostly of filesystem-level operation tracking.
