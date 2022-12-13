@@ -4,4 +4,4 @@ The MyRocks clone client is a singleton. Its main data structure is a map from f
 
 Same as in the [[Donor Implementation]], the allocated task ID set is maintained for serializing the main thread clone finish after all the worker threads completing. It also has a secondary purpose of verifying passed task IDs to the API entry points.
 
-[foo](bar)
+The clone also keeps a copy of the locator for its session, for validation and for creating the restart locator if needed.
