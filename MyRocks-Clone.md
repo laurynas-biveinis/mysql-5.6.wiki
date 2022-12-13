@@ -6,6 +6,10 @@
 
 [[Remote Clone Flow]]
 
+# Clone Plugin, Server, & InnoDB Changes
+
+[[Cross-Engine Synchronization]]
+
 # MyRocks Clone
 
 [[Metadata Protocol]]
