@@ -42,3 +42,4 @@ New threads are spawned by the plugin client-side. Each thread sends a `COM_ATTA
 
 ![remote_clone_reinit-2](https://user-images.githubusercontent.com/58894/207276405-6dbbf83b-6643-43b2-989c-dd4445bf3235.png)
 
+To initiate a restart, the client prepares a restart locator that has both the snapshot ID and the application state which describes what exactly has been applied in this clone session so far, and sends it to the donor with a `COM_REINIT` command. To send the command, a new MySQL protocol session is created and `COM_CLONE` is issued to switch the session to the clone mode.
