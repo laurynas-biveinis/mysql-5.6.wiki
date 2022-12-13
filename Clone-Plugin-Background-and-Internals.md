@@ -60,6 +60,8 @@ After the clone finishes, both positional and GTID replication coordinates are a
 
 # InnoDB Clone Internals
 
+This is far from a complete InnoDB clone internals description. Only discussing enough for the cross-engine synchronization.
+
 InnoDB clone concepts:
 - **InnoDB Snapshot**. At any time multiple snapshots can be active.
 - **InnoDB Clone**. At any time multiple clones can be active and attached to a single snapshot, but this is not a currently used feature.
