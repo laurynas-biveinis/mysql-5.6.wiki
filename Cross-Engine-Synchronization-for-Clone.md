@@ -8,3 +8,5 @@ We add a new method to the donor-side [handlerton clone interface](https://githu
 The call site of `set_log_stop` cannot be placed arbitrarily. If called too soon, then InnoDB clone might contain flushed pages with modification LSNs past the target clone stop LSN. That forces keeping InnoDB as a special engine for clone cross-engine synchronization, but only for deciding its invocation point.
 
 ![innob_clone_patch-4](https://user-images.githubusercontent.com/58894/207374607-c1af8e6c-abfa-49e1-b638-d4612b7af957.png)
+
+To avoid InnoDB clone having flushed pages with LSNs larger than the clone LSN, the earliest possible point for the `set_log_stop` call is at the state change from page to log copy. This is the same place the old implementation performs binlog synchronization, which is completely removed in the new implementation.
