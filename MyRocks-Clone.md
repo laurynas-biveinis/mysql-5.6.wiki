@@ -1,4 +1,4 @@
-! Clone Background
+# Clone Background
 
 [[Clone Plugin Background and Internals]]
 
@@ -6,6 +6,6 @@
 
 [[Remote Clone Flow]]
 
-! MyRocks Clone
+# MyRocks Clone
 
 [[Metadata Protocol]]
