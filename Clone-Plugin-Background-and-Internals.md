@@ -42,7 +42,7 @@ A storage engine wishing to support clone must implement the handlerton API defi
 ### Donor
 - `using Clone_begin_t = int (*)(handlerton *hton, THD *thd, const uchar *&loc, uint &loc_len, uint &task_id, Ha_clone_type type, Ha_clone_mode mode)`: start, or resume, or attach to, the clone session.
 - `using Clone_copy_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, Ha_clone_cbk *cbk)`: send the clone data through the provided callbacks.
-- `using Clone_ack_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: receive and handle client acknowledgments that it has moved to the next clone state, if applicable. Also, receive and handle any client errors.
+- `using Clone_ack_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err, Ha_clone_cbk *cbk)`: acknowledge three types of events coming from clients: 1) completed client side application for a particular clone stage and move to the next one; 2) successful application of memory buffer data (as opposed to file data); 3) clone application errors.
 - `using Clone_end_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, int in_err)`: finish the clone session. If the session had multiple threads attached, it is called for each one.
 
 ### Client
