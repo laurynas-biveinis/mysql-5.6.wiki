@@ -69,4 +69,6 @@ The clone operation in InnoDB proceeds in stages:
 - **page copy**: the flushed pages from the previous stage are copied. While it is in progress, the redo log from the last checkpoint LSN is being archived. The last archived LSN is the LSN of the cloned instance. A check at MTR commit guards overwriting unarchived logs (`log0write.c::log_writer_wait_on_archiver`).
 - **redo log copy**: the archived redo log is copied.
 
+![innodb_clone-2](https://user-images.githubusercontent.com/58894/207285998-e7a7e37f-7ab6-457c-92a1-95d11f7a10af.png)
+
 Concurrent DDL during clone support seems to consist mostly of filesystem-level operation tracking.
