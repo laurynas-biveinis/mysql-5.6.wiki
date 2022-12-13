@@ -17,4 +17,13 @@ This metadata packet does not have an associated data packet.
 The `id` field, if non-zero, may be followed by the applier state which consists of a variable number of pairs. The number of pairs is determined by the `payload_len` field in the header.
 
 - `uint64_t file_id`: a clone file ID as established by a `FILE_NAME_MAP_V1` packet.
-- `uint64_t applied_offset`: the clone has fully applied data up to this offset,
+- `uint64_t applied_offset`: the clone has fully applied data up to this offset.
+
+# `FILE_NAME_MAP_V1`
+
+This metadata packet does not have an associated data packet.
+
+- `uint64_t file_id`
+- `uint64_t file_size`
+- `uint32_t file_name_length`
+- `char[file_name_length] file_name`
