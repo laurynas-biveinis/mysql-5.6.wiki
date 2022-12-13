@@ -8,7 +8,7 @@
 
 # Clone Plugin, Server, & InnoDB Changes
 
-[[Cross-Engine Synchronization]]
+[[Cross-Engine Synchronization for Clone]]
 
 # MyRocks Clone
 
