@@ -36,3 +36,4 @@ The clone plugin defines and uses a RPC protocol with several `COM_` commands. T
 
 ![remote_clone_multiple_threads-2](https://user-images.githubusercontent.com/58894/207058716-356e4631-a2e3-4e13-a1a2-5b2ec2505ff3.png)
 
+New threads are spawned by the plugin client-side. Each thread sends a `COM_ATTACH` command to the donor, which makes the donor to start a new thread on the donor and call `clone_init(HA_CLONE_MODE_ATTACH)` there.
