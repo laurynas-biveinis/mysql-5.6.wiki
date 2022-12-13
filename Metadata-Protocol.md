@@ -27,3 +27,16 @@ This metadata packet does not have an associated data packet.
 - `uint64_t file_size`
 - `uint32_t file_name_length`
 - `char[file_name_length] file_name`
+
+# `FILE_CHUNK_V1`
+
+This metadata packet is associated with the data packet that carries the file data payload.
+
+- `uint64_t file_id`
+- `uint64_t chunk_length`
+
+# `ADD_ESTIMATE_V1`
+
+This metadata packet does not have an associated data packet.
+
+- `uint64_t estimate_delta`: the size in bytes of clone MyRocks data, to be added to the clone size estimate value in `performance_schema.clone_progress` table.
