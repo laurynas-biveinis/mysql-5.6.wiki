@@ -10,6 +10,8 @@
 
 [[Cross-Engine Synchronization for Clone]]
 
+[[API for Increasing Clone Data Size Estimates]]
+
 # MyRocks Clone
 
 [[Metadata Protocol]]
