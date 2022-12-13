@@ -13,6 +13,6 @@ To avoid InnoDB clone having flushed pages with LSNs larger than the clone LSN, 
 
 ![cbk_set_log_pos-4](https://user-images.githubusercontent.com/58894/207378801-177dacea-d4c4-4500-b754-9b405f6401aa.png)
 
-The clone callback structures gets a new callback: `set_log_stop`, which is called by InnoDB stage transition. This callback, in the clone plugin core, performs the `performance_schema.LOG_STATUS` query, parses its results and calls `
+The clone callback structures gets a new callback: `set_log_stop`, which is called by InnoDB stage transition. This callback, in the clone plugin core, performs the `performance_schema.LOG_STATUS` query, parses its results and calls handlerton `set_log_stop` method for every storage engine. For its implementation, InnoDB is patched to stop clone redo log archiving at that LSN, and MyRocks adds the given WALs with their sizes to the clone file set, and advances the MyRocks clone state from Final Checkpoint to Final Checkpoint with Logs. Then the plugin callback returns to the InnoDB clone copy state change, which then proceeds.
 
-Note that the diagram ignores the precopy patch for the rolling checkpoint for simplicity.
+Note that the above ignores the precopy patch for the rolling checkpoint for simplicity.
