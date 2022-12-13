@@ -4,3 +4,5 @@ MySQL 8.0 has a way to synchronize InnoDB, binlog, and arbitrary participating S
 
 We add a new method to the donor-side [handlerton clone interface](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Clone-Plugin-Background-and-Internals#clone_interface_t):
 - `using Clone_set_log_stop_t = void (*)(const uchar *loc, uint loc_len, const Json_dom &log_stop_pos)`: it takes the part of `log_status` query pertaining to the current storage engine and orders the clone session at the provided locator to stop at exact log position. This method will be called from inside the [clone_copy](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Clone-Plugin-Background-and-Internals#donor) handlerton method, the implementation of both must be compatible with this.
+
+The call site of `set_log_stop` cannot be placed arbitrarily. If called too soon, then InnoDB clone might contain flushed pages with modification LSNs past the target clone stop LSN. That forces keeping InnoDB as a special engine for clone cross-engine synchronization, but only for deciding its invocation point.
