@@ -24,3 +24,5 @@ The checkpoints are created under `rocksdb_datadir` and not under i.e. `mysql_tm
 - `rocksdb_clone_copy`: same copy loop as in `rocksdb_clone_precopy` with the difference that the checkpoint never rolls.
 - `rocksdb_clone_ack`: receive and report any clone error from the remote client. Never called in successful clone.
 - `rocksdb_clone_end`: unregister the task ID. If the main thread, wait for possible reconnects in the case of network errors, otherwise finish the clone, delete the checkpoint, reenable file deletions.
+
+For multiple clone threads, this design provides file-level parallelism, as different threads will get different files at `rocksdb_clone_copy` call. This is similar to XtraBackup operation and different from InnoDB clone, which parallelizes at chunk level, i.e. a single file could be copied in parallel by multiple threads. This might make sense for InnoDB as it copies more objects than just files (buffer pages; redo log). For MyRocks file-level parallelism keeps implementation simple and might be extended later should the need arise.
