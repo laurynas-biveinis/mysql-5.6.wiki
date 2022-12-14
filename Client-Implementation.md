@@ -11,7 +11,7 @@ The clone also keeps a copy of the locator for its session, for validation and f
 - `rocksdb_clone_apply_begin(HA_CLONE_MODE_START)`: save the received locator for later validation and for the case a restart locator will need creating. Assign the task ID of `0`.
 - `rocksdb_clone_apply_begin(HA_CLONE_MODE_ADD_TASK)`: verify the received locator, assign a new task ID.
 - `rocksdb_clone_apply_begin(HA_CLONE_MODE_RESTART)`: serialize the current applied and completed file states into a restart locator.
-- `rocksdb_clone_apply(FILE_NAME_MAP_V1)`:
+- `rocksdb_clone_apply(FILE_NAME_MAP_V1)`: creates a new file with the given name, and stores its ID in the ID-to-fd map. The file is created in a temporary directory named either `.rocksdb.cloned` or `.rocksdb.wal.cloned` depending on the file type.
 - `rocksdb_clone_apply(FILE_CHUNK_V1)`:
 - `rocksdb_clone_apply(ADD_ESTIMATE_V1)`:
 - `rocksdb_clone_end`:
