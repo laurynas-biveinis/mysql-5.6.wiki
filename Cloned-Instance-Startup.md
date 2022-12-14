@@ -1,4 +1,6 @@
-After an in-place remote clone, the RocksDB data and WALs are in `.rocksdb.cloned` and `.rocksdb.wal.cloned` temporary directories respectively and must be moved to the final destination before the RocksDB initialization. For additional safety, any existing data in the destination is saved before the move and deleted afterwards. 
+After an in-place remote clone, the RocksDB data and WALs are in `.rocksdb.cloned` and `.rocksdb.wal.cloned` temporary directories respectively and must be moved to the final destination before the RocksDB initialization. For additional safety, any existing data in the destination is saved before the move and deleted afterwards.
+
+Before moving the temporary directories, check if the in-progress clone marker file `.clone_in_progress` is present in `.rocksdb.cloned` directory. Its presence means indicates the clone operation being incomplete, in which case startup aborts. As a corner case, an empty `rocksdb.cloned` directory is treated the same.
 
 In the case of data (i.e. SST files), these operations are done at the directory level:
 1. The pre-existing RocksDB data directory (`.rocksdb` in default configuration) is moved to `.rocksdb.saved`. If the latter directory already exists, startup aborts.
