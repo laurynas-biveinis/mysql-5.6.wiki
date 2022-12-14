@@ -1,6 +1,6 @@
 MyRocks rolling checkpoint support does not fit well the existing clone handlerton API. The rolling checkpoint should not happen too early in the clone process, so that the final checkpoint lifetime is minimized, and also it is not possible for it to happen too late: once the RocksDB file deletions are disabled and the participating storage engines are synchronized, the RocksDB checkpoint can no longer be rolled. This happens in the middle of [InnoDB clone_copy](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone). Thus, none of the existing clone handlerton APIs (`clone_begin` nor `clone_copy`) fit the rolling checkpoint precopy.
 
-Extend the handlerton API by a new **precopy** method:
+Extend the donor-side [handlerton clone API](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Clone-Plugin-Background-and-Internals#clone_interface_t) by a new **precopy** method:
 - `using Clone_precopy_t = int (*)(handlerton *hton, THD *thd, const uchar *loc, uint loc_len, uint task_id, Ha_clone_cbk *cbk)`: similar to `clone_copy`, this method can do any non-consistent data copy that would make the eventual consistent data copy smaller. For MyRocks, this does the rolling checkpoint copy.
 
 As for the call point, the latest possible point is InnoDB clone changing its state from page to redo copy, right before the cross-engine synchronization.
