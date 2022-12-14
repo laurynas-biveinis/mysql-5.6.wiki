@@ -5,3 +5,13 @@ The MyRocks clone client is a singleton. Its main data structure is a map from f
 Same as in the [[Donor Implementation]], the allocated task ID set is maintained for serializing the main thread clone finish after all the worker threads completing. It also has a secondary purpose of verifying passed task IDs to the API entry points.
 
 The clone also keeps a copy of the locator for its session, for validation and for creating the restart locator if needed.
+
+# API Implementations
+
+- `rocksdb_clone_apply_begin(HA_CLONE_MODE_START)`: save the received locator for later validation and for the case a restart locator will need creating. Assign the task ID of `0`.
+- `rocksdb_clone_apply_begin(HA_CLONE_MODE_ADD_TASK)`: verify the received locator, assign a new task ID.
+- `rocksdb_clone_apply_begin(HA_CLONE_MODE_RESTART)`: serialize the current applied and completed file states into a restart locator.
+- `rocksdb_clone_apply(FILE_NAME_MAP_V1)`:
+- `rocksdb_clone_apply(FILE_CHUNK_V1)`:
+- `rocksdb_clone_apply(ADD_ESTIMATE_V1)`:
+- `rocksdb_clone_end`:
