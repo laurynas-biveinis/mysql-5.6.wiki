@@ -13,3 +13,7 @@ Each donor instance goes through a sequence of states. They are not "states" in 
 Same as in the [[Client Implementation]], the allocated task ID set is maintained for serializing main thread clone finish after all the worker threads completing. It also has a secondary purpose of verifying passed task IDs to the API entry points.
 
 The checkpoints are created under `rocksdb_datadir` and not under i.e. `mysql_tmpdir` so that they are close to the RocksDB data, because checkpointing depends on hardlinking.
+
+# API Implementations
+
+- `rocksdb_clone_begin(HA_CLONE_MODE_START)`: create or register a new locator, assign a new checkpoint ID, create the donor instance object, put it in the locator-to-object map.
