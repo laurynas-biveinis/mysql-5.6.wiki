@@ -20,9 +20,9 @@
 
 [[Clone Metadata Protocol]]
 
-[[Donor Implementation]]
+[[Clone Donor Implementation]]
 
-[[Client Implementation]]
+[[Clone Client Implementation]]
 
 [[Clone Direct I/O]]
 
