@@ -14,6 +14,8 @@
 
 [[API for Increasing Clone Data Size Estimates]]
 
+[[InnoDB Clone Rollback Signal for Other Engines]]
+
 # MyRocks Clone
 
 [[Metadata Protocol]]
