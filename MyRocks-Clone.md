@@ -18,7 +18,7 @@
 
 # MyRocks Clone
 
-[[Metadata Protocol]]
+[[Clone Metadata Protocol]]
 
 [[Donor Implementation]]
 
