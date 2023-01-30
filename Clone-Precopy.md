@@ -9,4 +9,4 @@ Thus the InnoDB clone stages become:
 
 ![innodb-clone-patch-5](https://user-images.githubusercontent.com/58894/215445204-8778e00e-b57e-422c-aa69-5289c4a90630.png)
 
-For the interplay between the added stage and [Cross-Engine Synchronization for Clone](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone), see 
+For the interplay between the added stage and [Cross-Engine Synchronization for Clone](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone), see [Clone Precopy and Synchronization Together](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Clone-Precopy-and-Synchronization-Together).
