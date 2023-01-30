@@ -9,7 +9,7 @@ The call site of `set_log_stop` cannot be placed arbitrarily. If called too soon
 
 ![innob_clone_patch-4](https://user-images.githubusercontent.com/58894/207374607-c1af8e6c-abfa-49e1-b638-d4612b7af957.png)
 
-To avoid InnoDB clone having flushed pages with LSNs larger than the clone LSN, the earliest possible point for the `set_log_stop` call is at the state change from page to log copy. This is the same place the old implementation performs binlog synchronization, which is completely removed in the new implementation.
+To avoid InnoDB clone having flushed pages with LSNs larger than the clone LSN, the earliest possible point for the `set_log_stop` call is at the state change from page (or SST) to log copy. This is the same place the old implementation performs binlog synchronization, which is completely removed in the new implementation.
 
 ![cbk_set_log_pos-4](https://user-images.githubusercontent.com/58894/207378801-177dacea-d4c4-4500-b754-9b405f6401aa.png)
 
