@@ -12,7 +12,7 @@
 
 [[Clone Precopy]]
 
-[[Precopy and Synchronization Together]]
+[[Clone Precopy and Synchronization Together]]
 
 [[API for Increasing Clone Data Size Estimates]]
 
