@@ -18,6 +18,8 @@
 
 [[InnoDB Clone Rollback Signal for Other Engines]]
 
+[[Remote clone error COM_ACK should be sent to InnoDB too]]
+
 # MyRocks Clone
 
 [[Clone Metadata Protocol]]
