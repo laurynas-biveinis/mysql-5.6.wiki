@@ -6,5 +6,7 @@ Extend the donor-side [handlerton clone API](https://github.com/laurynas-biveini
 To perform the precopy, introduce a new InnoDB clone stage between page and redo log copy stages, keeping the redo log archiver running. Alternative designs have been considered to do the precopy during the page -> log stage transition, and as a part of page copy stage. For the former, the drawback is that clone autotuning does not work during the state transition due to new thread admission being blocked while transition is underway. For the latter, there were clone restart correctness issues.
 
 Thus the InnoDB clone stages become:
+
 ![innodb-clone-patch-5](https://user-images.githubusercontent.com/58894/215445204-8778e00e-b57e-422c-aa69-5289c4a90630.png)
 
+For the interplay between the added stage and [Cross-Engine Synchronization for Clone](https://github.com/laurynas-biveinis/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone), see 
