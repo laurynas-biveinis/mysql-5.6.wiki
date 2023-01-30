@@ -12,6 +12,8 @@
 
 [[Clone Precopy]]
 
+[[Precopy and Synchronization Together]]
+
 [[API for Increasing Clone Data Size Estimates]]
 
 [[InnoDB Clone Rollback Signal for Other Engines]]
