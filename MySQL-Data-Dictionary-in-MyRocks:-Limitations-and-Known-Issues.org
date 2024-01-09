@@ -11,9 +11,9 @@
     ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
   #+END_EXAMPLE
   The workaround is to split such operation into two.
-- A silent corruption is possible if an ~ALTER TABLE~ renames multiple tables in a
+- A silent schema definition corruption with foreign keys is possible if an ~ALTER TABLE~ renames multiple tables in a
   single statement, where some of the involved tables end up swapping their names.
-  Any foreign keys to such tables will point to an incorrect table. The workaround is
+  Any foreign keys to such tables will end up pointing to an incorrect table. The workaround is
   to rename one table per ~ALTER TABLE~ statement.
 - Idempotent replica mode is incompatible with having both InnoDB and MyRocks tables
   in an instance, including DD tables.
