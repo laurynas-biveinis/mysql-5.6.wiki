@@ -1,3 +1,5 @@
+The current version is at https://github.com/facebook/mysql-5.6/wiki/Remote-Clone-Flow
+
 In remote clone, client and donor are separate instances communicating through network.
 
 The clone plugin defines and uses a RPC protocol with several `COM_` commands. The storage engine interface does not deal with them directly, the map to the same handlerton API as the local clone which does not use the RPC protocol.
