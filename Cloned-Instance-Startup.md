@@ -1,3 +1,5 @@
+The current version of this page is at https://github.com/facebook/mysql-5.6/wiki/Cloned-Instance-Startup
+
 After an in-place remote clone, the RocksDB data and WALs are in `.rocksdb.cloned` and `.rocksdb.wal.cloned` temporary directories respectively and must be moved to the final destination before the RocksDB initialization. For additional safety, any existing data in the destination is saved before the move and deleted afterwards.
 
 But first, check if [InnoDB has decided to rollback its clone](https://github.com/laurynas-biveinis/mysql-5.6/wiki/InnoDB-Clone-Rollback-Signal-for-Other-Engines), in which case rollback MyRocks clone too, regardless of anything else.
