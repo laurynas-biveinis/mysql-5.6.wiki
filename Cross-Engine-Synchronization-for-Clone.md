@@ -1,3 +1,5 @@
+The current version is at https://github.com/facebook/mysql-5.6/wiki/Cross-Engine-Synchronization-for-Clone
+
 Even though the clone plugin supports cloning across multiple storage engines, the existing clone implementation only considers InnoDB and binary log for clone consistency, with the synchronization implementation being fully internal to InnoDB, with no way for other engines to join. Thus, implementing the clone support for an additional transactional storage engine results in all engines being cloned, but potentially inconsistently with respect to InnoDB and binlog.
 
 MySQL 8.0 has a way to synchronize InnoDB, binlog, and arbitrary participating SE log positions: [performance_schema.log_status](https://dev.mysql.com/doc/mysql-perfschema-excerpt/8.0/en/performance-schema-log-status-table.html) table, which is used by XtraBackup for this purpose. It makes all SEs to block their log writes, and once all SEs have done so, save their log positions.
