@@ -3,13 +3,13 @@
   these operations is upgraded to =READ COMMITTED=. Most of the time this is invisible
   for the user, but some operations, mostly involving foreign keys, may fail in
   surprising ways. For example,
-#+BEGIN_SRC sql
-  ALTER TABLE self DROP FOREIGN KEY c PARTITION BY KEY (pk) PARTITIONS 20;
-#+END_SRC
+  #+BEGIN_SRC sql
+    ALTER TABLE self DROP FOREIGN KEY c PARTITION BY KEY (pk) PARTITIONS 20;
+  #+END_SRC
   will succeed under InnoDB data dictionary and fail under MyRocks with an error:
-#+BEGIN_EXAMPLE
-  ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
-#+END_EXAMPLE
+  #+BEGIN_EXAMPLE
+    ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
+  #+END_EXAMPLE
   The workaround is to split such operation into two.
 - A silent corruption is possible if an ~ALTER TABLE~ renames multiple tables in a
   single statement, where some of the involved tables end up swapping their names.
