@@ -1,3 +1,5 @@
+The current version is at https://github.com/facebook/mysql-5.6/wiki/Local-Clone-Flow
+
 In local clone, client and donor are the same instance on a single machine. It clones the current instance data to a specified file system path.
 
 # Single-Threaded Local Clone
