@@ -1,3 +1,5 @@
+The current version is at https://github.com/facebook/mysql-5.6/wiki/MyRocks-Clone-Plugin
+
 # Clone Background
 
 [[Clone Plugin Background and Internals]]
