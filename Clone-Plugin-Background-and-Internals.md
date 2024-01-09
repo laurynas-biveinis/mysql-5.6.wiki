@@ -1,3 +1,5 @@
+The current version is at https://github.com/facebook/mysql-5.6/wiki/Clone-Plugin-Background-and-Internals
+
 [User manual](https://dev.mysql.com/doc/refman/8.0/en/clone-plugin.html)
 
 Worklogs:
